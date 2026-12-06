@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscador Santas y Navarra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday work tool: a buyer's shortlist, calm and exact
+   IDEA the brick of north Bogotá: a broker's inspection sheet; hard requirements are stamps, preferences are pencil marks
+   PICTURE the shortlist itself in three trays (candidatos, por confirmar, descartados) plus a funnel of the hard filters
+   COLOUR white ground, brick #8f3418 band, ink #1c1411, green #1d7a4c pass, amber #b07c00 unknown
+   TYPE Archivo 800 titles + Archivo text
+   LAYOUT brick band (title, rules, funnel, auto-search status) / trays left + add panel right / portal links; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#160f0c);--ink:light-dark(#1c1411,#f3ebe6);--mut:light-dark(#6b5c55,#b8a8a0);--brick:light-dark(#8f3418,#5a1f0d);--brick2:light-dark(#a8462a,#e07a55);--on:#fff;--line:light-dark(#e6dcd6,#3a2c26);--panel:light-dark(#faf6f3,#21170f);--ok:light-dark(#1d7a4c,#4cc58a);--no:light-dark(#b3261e,#ff8a80);--unk:light-dark(#b07c00,#f0c050)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--brick);color:var(--on)}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;line-height:1.15;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+.lede{margin:0;max-width:62ch;opacity:.92}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.chips li.soft{background:transparent;border-style:dashed}
+.funnel{display:grid;gap:7px}
+.fr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;align-items:center;gap:10px;font-size:14px}
+.fb{height:22px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden}
+.fb i{display:block;height:100%;background:#fff;border-radius:3px;transition:width .4s}
+.fr b{text-align:right;font-variant-numeric:tabular-nums}
+.fcap{font-size:14px;opacity:.85;margin:0 0 10px}
+.auto{margin-top:16px;padding:12px 14px;border:1px solid rgba(255,255,255,.3);border-radius:8px;font-size:14px;display:grid;gap:4px}
+.auto b{font-size:15px}
+.auto .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7dffb2;margin-right:6px}
+.auto .dot.off{background:#ffd27a}
+.auto .acts{margin-top:8px}
+[hidden]{display:none!important}
+.pub #panel,.pub [data-e],.pub [data-d],.pub [data-up],.pub #ract,.pub #instWrap,.pub #gu,.pub #nHid,.pub .crit{display:none!important}
+.pub main .wrap{grid-template-columns:minmax(0,1fr);max-width:980px}
+.auto .small{color:inherit}
+.auto button{background:#fff;color:var(--brick);border:1px solid #fff;font-weight:700;min-height:40px}
+.auto button:disabled{opacity:.6;cursor:default}
+main .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar h2{margin:0;margin-right:auto}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;min-height:44px}
+textarea{width:100%;min-height:110px;resize:vertical}
+select:focus,input:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--brick2);outline-offset:2px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--brick);background:var(--brick);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.ghost:hover{border-color:var(--brick2)}
+button:hover{filter:brightness(1.08)}
+label.tg{display:flex;gap:8px;align-items:center;font-size:15px;min-height:40px}
+label.tg input{min-height:0;width:20px;height:20px;accent-color:var(--brick)}
+.tray{margin-bottom:22px}
+.tray>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;padding:6px 0 10px;border-bottom:2px solid var(--ink);margin-bottom:12px}
+.tray>summary::-webkit-details-marker{display:none}
+.tray>summary h2{margin:0}
+.tray>summary span{color:var(--mut);font-size:14px}
+.tray>summary::after{content:"Mostrar";margin-left:auto;font-size:14px;color:var(--brick2);font-weight:600}
+.tray[open]>summary::after{content:"Ocultar"}
+.tray.ok>summary{border-color:var(--ok)}
+.tray.tbc>summary{border-color:var(--unk)}
+.tray.out>summary{border-color:var(--line)}
+.card{position:relative;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.card.linked{cursor:pointer}
+.card.linked:hover{border-color:var(--brick2)}
+.card.pass{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.stretch{color:inherit;text-decoration:none}
+.stretch::after{content:"";position:absolute;inset:0;border-radius:10px}
+.card.linked:hover .stretch{text-decoration:underline}
+.acts a,.acts button{position:relative;z-index:1}
+.card{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;align-items:start}
+.pic{position:relative;z-index:1;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:4/3;width:100%;padding:0;border:0;border-radius:8px;overflow:hidden;background:var(--panel);cursor:zoom-in;min-height:0}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic img:first-child{grid-row:1/3}
+.pic img:only-child{grid-column:1/3}
+.pic img:nth-child(2):last-of-type{grid-row:1/3}
+.pic span{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px}
+.pic.none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--line);cursor:default;color:var(--mut);font-size:14px;text-align:center;padding:10px}
+.pic.none span{position:static;background:none;color:inherit;padding:0}
+.new.gone{background:var(--mut)}
+dialog#gal{width:min(1100px,96vw);max-height:94vh;padding:14px;border:0;border-radius:12px;background:var(--bg);color:var(--ink)}
+dialog#gal::backdrop{background:rgba(10,6,4,.8)}
+.gh,.gf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gh h2{margin:0 auto 0 0;font-size:18px}
+.gf .sp{margin-right:auto}
+.gs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin:10px 0;border-radius:8px;background:#000}
+.gs figure{flex:0 0 100%;scroll-snap-align:center;margin:0;position:relative}
+.gs img{width:100%;height:min(70vh,640px);object-fit:contain;display:block}
+.gs figcaption{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 8px;border-radius:999px}
+@media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}}
+.ch{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.ch h3{margin:0;font-size:18px;line-height:1.25;margin-right:auto}
+.new{display:inline-block;background:var(--brick);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.price{font-weight:800;font-size:20px;white-space:nowrap}
+.meta{color:var(--mut);font-size:14px;margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.meta span{white-space:nowrap}
+.pips{display:flex;flex-wrap:wrap;gap:4px}
+.pips .pip{flex:1 1 7.5em}
+.pips .gap{flex:0 0 100%;height:0}
+.pip{font-size:13px;text-align:center;padding:5px 2px;border-radius:4px;border:1px solid;line-height:1.2}
+.pip.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.pip.no{color:var(--no);background:color-mix(in srgb,var(--no) 10%,transparent)}
+.pip.unk{color:var(--unk);border-style:dashed}
+.pip.pref{border-style:dotted}
+.pip.pref.ok{background:transparent}
+.pip.pref.no{color:var(--mut);background:transparent}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.acts a{color:var(--brick2);font-weight:600}
+.acts .sp{margin-right:auto}
+.acts button{min-height:38px;padding:4px 12px;font-size:14px}
+.go{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:6px;background:var(--brick);color:#fff!important;text-decoration:none;white-space:nowrap}
+.go.alt{background:transparent;color:var(--brick2)!important;border:1px solid var(--brick2)}
+.why{font-size:14px;margin:8px 0 0;color:var(--no)}
+.tbc .why{color:var(--unk)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;position:sticky;top:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.f{display:grid;gap:4px;font-size:14px;font-weight:600;margin-bottom:10px}
+.f input,.f select{width:100%}
+.hint{font-size:13px;color:var(--mut);font-weight:400}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:none;gap:12px;align-items:center;z-index:9;font-size:15px}
+.toast button{min-height:34px;padding:2px 10px;background:transparent;border-color:var(--bg);color:var(--bg)}
+details.crit{margin-top:14px}
+details.crit summary{cursor:pointer;font-weight:600;min-height:32px}
+.bx{display:grid;grid-template-columns:repeat(auto-fill,minmax(12em,1fr));gap:2px 12px}
+.links{border-top:1px solid var(--line)}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.lk{border:1px solid var(--line);border-radius:10px;padding:14px}
+.lk h3{margin:0 0 6px;font-size:16px}
+.lk a{display:inline-block;margin:3px 10px 3px 0;color:var(--brick2);font-weight:600;font-size:15px}
+.small{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}main .wrap{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:600px){.fr{grid-template-columns:7em minmax(0,1fr) 2em}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.fb i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Apartamentos en Las Santas y Chicó Navarra</h1>
+    <div class="auto" id="instWrap" hidden><button type="button" id="instBtn"></button></div>
+    <p class="lede">Filtro estricto cerca a Unicentro, La Carolina y el Parque del Country. Son obligatorios: zona, 3 habitaciones, 140 m² o más, año del 2000 en adelante confirmado, precio entre 1.300 y 1.550 millones, estrato 5 o más, todo el piso en madera o laminado salvo cocina y baños, e interior y edificio bonitos y cuidados. El cuarto y el baño de servicio no son obligatorios, pero suben en el orden.</p>
+    <ul class="chips" id="chips"></ul>
+    <div class="auto" id="auto"><b><span class="dot off" id="adot"></span><span id="atitle">Búsqueda automática diaria</span></b><span id="atext">Conectando con la lista de candidatos…</span><div class="acts" id="ract" hidden><button type="button" id="rbtn">Buscar apartamentos nuevos ahora</button><span class="small" id="rtext"></span></div></div>
+  </div>
+  <div>
+    <p class="fcap" id="fcap"></p>
+    <div class="funnel" id="funnel"></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <section>
+    <div class="bar">
+      <h2 id="count">Anuncios</h2>
+      <select id="sort" aria-label="Ordenar">
+        <option value="best">Con servicio primero, luego más baratos</option>
+        <option value="price">Precio, menor a mayor</option>
+        <option value="ppm">Precio por m², menor</option>
+        <option value="area">Área, mayor</option>
+        <option value="year">Más nuevos</option>
+        <option value="new">Encontrados más recientemente</option>
+      </select>
+    </div>
+    <details class="tray ok" open><summary><h2>Candidatos</h2><span id="nOk"></span></summary><div id="lOk"></div></details>
+    <details class="tray tbc" open><summary><h2>Por confirmar</h2><span id="nTbc"></span></summary><p class="small" style="margin-top:0">Tienen el año confirmado y no incumplen nada de lo que dice el anuncio, pero falta confirmar el estrato, el piso o cómo se ven por dentro y por fuera. Mira las fotos (toca la imagen) o pregúntale al anunciante, y usa Editar para marcarlo; si cumple, pasa a Candidatos y tu cambio queda guardado.</p><div id="lTbc"></div></details>
+    <p class="small" id="nHid"></p>
+    <details class="tray out" id="trOut" hidden open><summary><h2>Revisados que no cumplen</h2><span id="nOut"></span></summary><p class="small" style="margin-top:0">Cada tarjeta dice en rojo qué requisito obligatorio no cumple. Primero los que fallan en menos requisitos.</p><div id="lOut"></div></details>
+    <p class="note">Toca una foto para ver la galería, o el título para abrir el apartamento en su portal. Tus cambios (Editar, fotos, borrar) se guardan en tu cuenta y la búsqueda automática nunca los sobrescribe; los apartamentos que cumplen se quedan aunque el portal los retire. La lista inicial se revisó a mano el 5 de diciembre de 2026, y la búsqueda automática agrega anuncios nuevos marcados «Nuevo». Precio y disponibilidad pueden cambiar: confírmalos con el anunciante.</p>
+  </section>
+
+  <aside class="panel" id="panel">
+    <h2 id="ftitle">Agregar anuncio</h2>
+    <div class="f">Pegar texto del anuncio <span class="hint">Copia la descripción y el enlace del portal, y lleno los campos por ti.</span>
+      <textarea id="paste" placeholder="Ej: Venta apartamento Santa Bárbara Central, 165 m², 3 habitaciones, cuarto y baño de servicio, construido en 2010, $1.420.000.000 https://…"></textarea>
+    </div>
+    <button class="ghost" id="parse" type="button">Leer texto y llenar campos</button>
+    <form id="form" style="margin-top:14px">
+      <label class="f">Título<input id="t" required placeholder="Apto con terraza, edificio Ceibas"></label>
+      <div class="grid2">
+        <label class="f">Barrio<select id="b"></select></label>
+        <label class="f">Precio (millones COP)<input id="p" type="number" inputmode="decimal" min="0" step="1" placeholder="1450"></label>
+        <label class="f">Área (m²)<input id="a" type="number" inputmode="decimal" min="0" step="0.01" placeholder="160"></label>
+        <label class="f">Habitaciones<input id="h" type="number" inputmode="numeric" min="0" max="9" placeholder="3"></label>
+        <label class="f">Año de construcción<input id="y" type="number" inputmode="numeric" min="1950" max="2030" placeholder="2008"></label>
+        <label class="f">Cuarto de servicio<select id="cs"><option value="">No sé</option><option value="1">Sí</option><option value="0">No</option></select></label>
+        <label class="f">Baño de servicio<select id="bs"><option value="">No sé</option><option value="1">Sí</option><option value="0">No</option></select></label>
+        <label class="f">Piso (todo salvo cocina y baños)<select id="piso"><option value="">No sé</option><option value="madera">Madera</option><option value="laminado">Laminado</option><option value="mixto">Madera + otro, sin saber dónde</option><option value="baldosa">Baldosa, mármol o porcelanato en otra zona</option><option value="alfombra">Alfombra o tapete</option></select></label>
+        <label class="f">Interior<select id="est"><option value="">No sé</option><option value="1">Bonito y cuidado</option><option value="0">Descuidado o para remodelar</option></select></label>
+        <label class="f">Torre o conjunto por fuera<select id="ext"><option value="">No sé</option><option value="1">Bonito y cuidado</option><option value="0">Descuidado</option></select></label>
+        <label class="f">Estrato<input id="estr" type="number" inputmode="numeric" min="1" max="6" placeholder="6"></label>
+        <label class="f">Detalle del piso<input id="pt" placeholder="Madera en alcobas, porcelanato en cocina"></label>
+        <label class="f">Enlace del anuncio<input id="u" type="url" placeholder="https://www.metrocuadrado.com/…"></label>
+        <label class="f">Inmobiliaria<input id="ag" placeholder="Nombre de la agencia"></label>
+        <label class="f">Página de la inmobiliaria<input id="ua" type="url" placeholder="https://…"></label>
+      </div>
+      <label class="f">Notas<input id="n" placeholder="Parqueaderos, piso, administración…"></label>
+      <div class="acts"><button type="submit" id="save">Guardar anuncio</button><button type="button" class="ghost" id="cancel" hidden>Cancelar</button></div>
+    </form>
+    <details class="crit">
+      <summary>Ajustar requisitos</summary>
+      <div class="grid2" style="margin-top:10px">
+        <label class="f">Área mínima (m²)<input id="cArea" type="number" min="0"></label>
+        <label class="f">Construido desde el año<input id="cYear" type="number" min="1950" max="2030"></label>
+        <label class="f">Precio máximo (millones)<input id="cPrice" type="number" min="0"></label>
+        <label class="f">Habitaciones (exactas)<input id="cRooms" type="number" min="1" max="9"></label>
+        <label class="f">Precio mínimo (millones)<input id="cPriceMin" type="number" min="0"></label>
+        <label class="f">Estrato mínimo<input id="cEstr" type="number" min="1" max="6"></label>
+      </div>
+      <div class="f">Barrios aceptados</div>
+      <div class="bx" id="cBarrios"></div>
+      <button class="ghost" id="resetCrit" type="button" style="margin-top:10px">Volver a los requisitos originales</button>
+      <button class="ghost" id="unhide" type="button" style="margin-top:10px">Mostrar anuncios borrados</button>
+      <label class="tg" style="margin-top:8px"><input type="checkbox" id="showOut"> Ver por un momento los que no cumplen (se vuelven a ocultar al recargar)</label>
+    </details>
+  </aside>
+</div></main>
+
+<section class="band links"><div class="wrap">
+  <h2>Buscar a mano por barrio</h2>
+  <p class="small" style="margin-top:-4px">Fincaraíz abre la lista del barrio ya filtrada a 3 habitaciones. Metrocuadrado abre la lista del barrio. Ciencuadras abre una búsqueda. Pega en el panel de arriba el enlace del apartamento que te guste.</p>
+  <div class="lg" id="links"></div>
+</div></section>
+
+<dialog id="gal" aria-labelledby="gt">
+  <div class="gh"><h2 id="gt">Fotos</h2><button type="button" class="ghost" id="gc">Cerrar</button></div>
+  <div class="gs" id="gs" tabindex="0"></div>
+  <div class="gf"><button type="button" class="ghost" id="gp" aria-label="Foto anterior">← Anterior</button><button type="button" class="ghost" id="gn" aria-label="Foto siguiente">Siguiente →</button><span class="sp"></span><button type="button" class="ghost" id="gu" hidden>Agregar fotos</button><a class="go" id="gl" href="#" target="_blank" rel="noopener">Ver anuncio ↗</a></div>
+</dialog>
+<input type="file" id="upf" accept="image/jpeg,image/png,image/webp" multiple hidden>
+
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button type="button" id="undo">Deshacer</button></div>
+
+<script>
+{
+const BARRIOS=["Santa Bárbara Central","Santa Bárbara Occidental","Santa Bárbara Oriental","Santa Bárbara Alta","Santa Bibiana","Santa Paula","Santa Ana","Santa Ana Occidental","Chicó Navarra","La Carolina","Parque del Country"];
+const now=new Date(),YEAR=now.getFullYear();
+const pad=n=>String(n).padStart(2,"0"),TODAY=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+const DEF={rooms:3,area:140,yearMin:2000,priceMin:1300,price:1550,estr:5,barrios:BARRIOS.slice()};
+const MC="https://www.metrocuadrado.com/inmueble/",FR="https://www.fincaraiz.com.co/",CC="https://www.ciencuadras.com/inmueble/",EV="https://www.engelvoelkers.com/co/en/exposes/";
+// Lista base revisada a mano el 2026-12-05. id, título, barrio, precio M, área, hab, año (vacío = desconocido), cuarto serv, baño serv, enlace, anunciante, notas
+const L=(id,t,b,p,a,h,y,cs,bs,u,ag,n)=>({id,t,b,p,a,h,y,cs,bs,u,ag,ua:"",n:"Revisado el 5 dic 2026. "+n});
+const BASE=[
+ L("v24","Santa Bibiana, 177 m², 1 año","Santa Bibiana",1015,177,3,2025,"","1",CC+"apartamento-en-venta-en-santa-bibiana-bogota-3329580","Valor Tierra","Precio exacto $1.015.346.645. Antigüedad 1 año. Menciona baño de servicio; confirmar el cuarto."),
+ L("v01","Santa Bárbara Central, 170 m²","Santa Bárbara Central",1150,170,3,2006,"","",MC+"venta-apartamento-bogota-santa-barbara-central-3-habitaciones-3-banos-2-garajes/19678-M7150343","María Cristina Murillo (particular)","Antigüedad «entre 10 y 20 años» (construido entre 2006 y 2016). El anuncio no dice si tiene cuarto y baño de servicio."),
+ L("v25","Santa Bibiana, 146 m², 1 año","Santa Bibiana",1250,145.7,3,2025,"","",CC+"apartamento-en-venta-en-santa-bibiana-bogota-3538246","García Jiménez y Cía","145,7 m² privados, 158,8 m² construidos. Antigüedad 1 año. No menciona servicio."),
+ L("v18","Chicó Navarra, 126 m², 1 a 8 años","Chicó Navarra",1300,125.83,3,2018,"","",FR+"apartamento-en-venta-en-chico-navarra-bogota/193378842","Kasa Moderna SAS","125,83 m² privados, 134,28 construidos. Antigüedad «1 a 8 años»."),
+ L("v07","Santa Bárbara Central, 128 m², 10 años","Santa Bárbara Central",1050,128,3,2016,"1","1",FR+"apartamento-en-venta-en-bogota/194563379","María Catalina Lesmes (particular)","«10 años de construido». La ficha dice Usme pero la descripción dice Santa Bárbara Central."),
+ L("v04","Santa Bárbara, 191 m², alcobas con baño","Santa Bárbara Central",1150,190.7,3,"","1","1",MC+"venta-apartamento-bogota-santa-barbara-3-habitaciones-4-banos-3-garajes/24443-M7151986","Uniproyectos SAS","Antigüedad «más de 20 años»: construido en 2006 o antes. El anuncio dice solo «Santa Bárbara»."),
+ L("v05","Santa Bárbara Central, 160 m²","Santa Bárbara Central",1050,160,3,"","","",MC+"venta-apartamento-bogota-santa-barbara-central-3-habitaciones-4-banos-2-garajes/20690-M6074499","Profesionales Inmobiliarios","Edificio Buganvilla. Antigüedad «más de 20 años». No dice si tiene servicio."),
+ L("v02","Santa Bárbara Occidental, 168 m²","Santa Bárbara Occidental",1390,168.3,3,"","1","1",MC+"venta-apartamento-bogota-santa-barbara-occidental-3-habitaciones-5-banos-3-garajes/22985-M7027880","María Dolores Quiñonez (particular)","Antigüedad «más de 20 años». 3 parqueaderos."),
+ L("v15","Chicó Navarra, 205 m²","Chicó Navarra",1400,205,3,"","1","1",MC+"venta-apartamento-bogota-chico-navarra-3-habitaciones-4-banos-3-garajes/614-M6911265","Gama Living Inmobiliaria","Antigüedad «más de 20 años». Administración $1.500.000."),
+ L("v16","Chicó Navarra, 220 m²","Chicó Navarra",1270,220,3,"","1","1",MC+"venta-apartamento-bogota-3-habitaciones-4-banos-3-garajes/20586-M6994315","Clara Inés Bautista (particular)","220 m² privados, 230 construidos. Antigüedad «más de 20 años»."),
+ L("v17","Chicó Navarra, 180 m²","Chicó Navarra",1520,180,3,"","1","1",MC+"venta-apartamento-bogota-santa-bibiana-3-habitaciones-4-banos-2-garajes/17061-M6091761","Next Space","Antigüedad «más de 20 años»."),
+ L("v19","Chicó Navarra, 156 m²","Chicó Navarra",1190,156,3,"","1","",FR+"apartamento-en-venta-en-chico-navarra-bogota/193974615","Hook Real Estate SAS","Antigüedad «16 a 30 años» (construido entre 1996 y 2010). Menciona habitación de servicio, no baño."),
+ L("v12","Santa Paula, 162 m²","Santa Paula",1180,162,3,"","1","",FR+"apartamento-en-venta-en-santa-paula-bogota/193188677","Commodity Asesorías SAS","Antigüedad «16 a 30 años». Menciona cuarto de servicio, no baño."),
+ L("v21","Santa Ana, 180 m²","Santa Ana",980,180,3,"","","",FR+"apartamento-en-venta-en-santa-ana-bogota/192122237","GCH Soluciones Inmobiliarias","180 m² privados, 182 construidos. Antigüedad «16 a 30 años». No menciona servicio. Administración $1.200.000."),
+ L("v23","Santa Bibiana, 132 m²","Santa Bibiana",970,132,3,"","","",MC+"venta-apartamento-bogota-santa-bibiana-3-habitaciones-3-banos-1-garajes/847-M6406494","","Antigüedad «más de 20 años». No menciona servicio."),
+ L("v03","Santa Bárbara Occidental, 225 m²","Santa Bárbara Occidental",1350,225.3,3,1990,"1","1",MC+"venta-apartamento-bogota-santa-barbara-occidental-3-habitaciones-4-banos-3-garajes/24443-M7151844","Uniproyectos SAS","Ciencuadras dice 36 años de antigüedad."),
+ L("v26","Santa Bibiana, 185 m²","Santa Bibiana",1390,185,3,1994,"1","1",CC+"apartamento-en-venta-en-santa-bibiana-bogota-3705096","Irene Szajowicz Finca Raíz SAS","Antigüedad 32 años."),
+ L("v08","Santa Bárbara Central, 175 m²","Santa Bárbara Central",1200,175,3,1995,"1","1",FR+"apartamento-en-venta-en-santa-barbara-central-bogota/193433712","GÜELCOM Colectivo Inmobiliario","Antigüedad «más de 30 años»."),
+ L("v09","Santa Bárbara Central, 164 m²","Santa Bárbara Central",1200,164,3,1995,"1","1",FR+"apartamento-en-venta-en-santa-barbara-central-bogota/193658407","Inmobiliaria Origen SAS","Antigüedad «más de 30 años»."),
+ L("v10","Santa Bárbara, 172 m²","Santa Bárbara Central",1190,172,3,1995,"1","1",FR+"apartamento-en-venta-en-santa-barbara-bogota/193409363","C & C Inversiones Inmobiliarias","Antigüedad «más de 30 años»."),
+ L("v11","Santa Bárbara Central, 177 m²","Santa Bárbara Central",1000,177,3,1988,"1","1",EV+"20edee7b-f47b-5ce9-82c7-0f700d02a36a","Engel & Völkers","Construido en 1988."),
+ L("v14","Santa Bárbara Central, 210 m²","Santa Bárbara Central",1000,210,3,1980,"1","1",EV+"0c1cbc94-f1ea-56d5-8c40-944f673a2070","Engel & Völkers","Construido en 1980."),
+ L("v13","Santa Paula, 134 m², para remodelar","Santa Paula",720,134.22,3,1980,"1","1",FR+"apartamento-en-venta-en-santa-paula-bogota/193777668","Engel & Völkers","Construido en 1980."),
+ L("v22","Santa Bibiana, 164 m²","Santa Bibiana",880,164,3,1995,"","1",FR+"apartamento-en-venta-en-santa-bibiana-bogota/194014377","ÁTIKA","Antigüedad «más de 30 años»."),
+ L("v20","Chicó Navarra, 116 m²","Chicó Navarra",850,116,3,1990,"1","1",EV+"a4425b33-5f2e-5eae-b5ee-51ee156f2896","Engel & Völkers","Construido en 1990."),
+ L("v27","Chicó Navarra, 152 m²","Chicó Navarra",1500,152,3,1998,"","",EV.replace("/co/","/de/")+"0d8af009-7247-52b3-ae6c-074dd1a2da76","Engel & Völkers","Construido en 1998."),
+ L("v06","Santa Bárbara Central, 180 m², 2 hab + estudio","Santa Bárbara Central",1400,180,2,1991,"","",CC+"apartamento-en-venta-en-santa-barbara-central-bogota-3704459","Century 21 Maxibienes","2 habitaciones y estudio. Antigüedad 35 años.")
+];
+// Piso y estado, revisados el 2026-12-05 en el texto de cada anuncio. piso: madera | laminado | mixto (madera + otro material sin ubicar) | baldosa | alfombra | "" ; est: "1" bien cuidado, "0" para remodelar, "" sin dato
+const EXTRA={
+ v24:{piso:"mixto",pt:"Madera laminada y cerámica; no dice en qué espacios va la cerámica"},
+ v02:{piso:"mixto",pt:"Madera y cerámica; no dice en qué espacios"},
+ v17:{piso:"mixto",pt:"Mármol y madera natural; no dice en qué espacios"},
+ v04:{piso:"alfombra",pt:"Zonas sociales y privadas alfombradas; mármol en el hall"},
+ v25:{est:"1",pt:""},v16:{est:"1"},v13:{est:"0"}
+};
+// Segunda ronda, revisada el 2026-12-05: La Carolina, Parque del Country y edificios más nuevos. estr = estrato; est/ext = interior/exterior bien cuidado según el texto ("1"), "" sin dato
+const N=(id,t,b,p,a,h,y,cs,bs,u,ag,n,x)=>Object.assign(L(id,t,b,p,a,h,y,cs,bs,u,ag,n),x);
+BASE.push(
+ N("w01","El Country Norte, 150 m², 0 a 5 años","Parque del Country",1380,150.15,3,2021,"1","1",MC+"venta-apartamento-bogota-la-carolina-3-habitaciones-4-banos-2-garajes/800-M6410864","Casas&Casas","Antigüedad «entre 0 y 5 años», aunque el texto dice «remodelado en 2019»: confirmar el año. La ficha dice estrato 1, casi seguro un error del portal. Edificio con lobby, gimnasio, parque privado y BBQ. Administración $1.396.000.",{est:"1",estr:"",piso:"baldosa",pt:"según las fotos: laminado en sala, comedor y alcobas, pero mármol en el hall de entrada y los pasillos",img:"f5ba6479fdddb8390ab55995d4a506a8 36fb138efb42f9377c0a7e01f1128a2a cac2272819c53c9f48c574bb1b40c870 c9953130a809dff5579b59cb1decb0e5 69342cd9ac505631ea4b1c234f2dbf86 385e1de337aea925b7739ac9c23d61b6 4104889babfd2215f6bad818ca2e4237 a7607940aa5c8d61664975d048108dbf"}),
+ N("w02","La Carolina, 168 m²","La Carolina",1300,168,3,"","1","1",FR+"apartamento-en-venta-en-la-carolina-bogota/193409942","Aurora Servicios Inmobiliarios","No dice año ni estrato. Conjunto con gimnasio y salones sociales. Administración $1.270.000.",{}),
+ N("w03","La Carolina, 178 m², remodelado","La Carolina",1350,178,3,"","1","1",FR+"apartamento-en-venta-en-la-carolina-bogota/193273118","Martha Broker","Antigüedad «16 a 30 años». Primer piso, remodelado. El encabezado dice 303 m² y el texto 178 m².",{estr:6,est:"1"}),
+ N("w04","La Carolina, 192 m², esquinero","La Carolina",1450,192,3,"","1","1",MC+"venta-apartamento-bogota-la-carolina-3-habitaciones-4-banos-3-garajes/11013-M6907654","Redinmuebles","Antigüedad «más de 20 años». Piso 4 exterior. Administración $2.100.000.",{estr:6}),
+ N("w05","Santa Bárbara Occidental, 150 m² con terraza","Santa Bárbara Occidental",1300,150,3,"","1","1",FR+"apartamento-en-venta-en-santa-barbara-occidental-bogota/193397416","Gestiones Inmobiliarias F. T.","Antigüedad «16 a 30 años». Terraza de 76 m². La ficha dice 3 habitaciones y el texto 4.",{estr:6}),
+ N("w06","Country, 200 m², recién remodelado","Parque del Country",1500,200,3,"","1","1",FR+"apartamento-en-venta-en-usaquen-bogota/191852090","Aurora Servicios Inmobiliarios","No dice año. «Recién remodelado para estrenar». La ficha dice 4 habitaciones y el texto 3 más estudio; precio $1.450 M en el texto.",{estr:5,est:"1"}),
+ N("w07","Santa Bárbara, 201 m², piso 11","Santa Bárbara Central",1400,201,3,1995,"1","1",FR+"apartamento-en-venta-en-santa-barbara-bogota/191626301","Remax Planet","Antigüedad «más de 30 años». Conjunto de 4 torres con gimnasio y sauna.",{estr:6}),
+ N("w08","Santa Bárbara, 198 m², 9 a 15 años","Santa Bárbara Central",1580,198,3,2011,"","",FR+"apartamento-en-venta-en-santa-barbara-bogota/193249741","Commodity Asesorías","Pasa del tope por $30 M. Terraza de 33 m², lobby tipo hotel.",{estr:6}),
+ N("w09","Santa Bárbara, 144 m², 10 años","Santa Bárbara Central",1250,144,3,2016,"","",FR+"apartamento-en-venta-en-santa-barbara-bogota/193775306","AM2 Finca Raíz","$50 M por debajo del mínimo. «El edificio: impecable», piso sexto exterior.",{estr:6,ext:"1"}),
+ N("w10","Chicó Navarra, 159 m², 1 año","Chicó Navarra",1280,159,3,2025,"","",CC+"apartamento-en-venta-en-santa-bibiana-bogota-3530758","Cáceres y Ferro","$20 M por debajo del mínimo. Sexto piso.",{estr:6}),
+ N("w11","Chicó Navarra, 154 m², 1 año","Chicó Navarra",1150,154,3,2025,"1","1",CC+"apartamento-en-venta-en-santa-bibiana-bogota-3292746","Su Propiedad Inmobiliaria","Por debajo del mínimo de precio.",{estr:6}),
+ N("w12","La Carolina, 146 m², 10 a 20 años","La Carolina",1100,146,3,2006,"","",MC+"venta-apartamento-bogota-la-carolina-3-habitaciones-3-banos-2-garajes/800-M6456191","Casas&Casas","Por debajo del mínimo de precio.",{estr:6})
+);
+BASE.forEach(x=>Object.assign(x,Object.assign({piso:"",pt:"",est:"",ext:"",estr:"",img:""},x,EXTRA[x.id]||{})));
+const PISO={madera:"Madera",laminado:"Laminado",mixto:"Mixto",baldosa:"Baldosa, cerámica, mármol o porcelanato fuera de cocina y baños",alfombra:"Alfombra o tapete"};
+const $=s=>document.getElementById(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const num=v=>v===""||v==null||isNaN(+v)?null:+v;
+const fmt=n=>n==null?"—":n.toLocaleString("es-CO");
+const isUrl=s=>/^https:\/\//i.test(s||"");
+let crit=Object.assign({},DEF,load("apt-crit3",{}));
+let local=load("apt-local",null);
+if(!local){local=(load("apt-items",[])||[]).filter(x=>String(x.id).startsWith("i"));store("apt-local",local)}
+let refresh=null,hidden=load("apt-hidden",[]),remote={},edits={},meta=null,dbState="wait",editing=null,lastDel=null,tt=0,DB=null,AS=null,showOut=false;
+const ids=s=>String(s||"").split(/\s+/).filter(v=>/^[A-Za-z0-9_-]{6,}$/.test(v));
+const blob=id=>"/_blob/"+id;
+let PUB=false;
+// Fotos: en la app de Claude son archivos subidos; en la página pública son enlaces a las fotos del portal
+const pics=x=>PUB?String(x.imgu||"").split(/\s+/).filter(isUrl).slice(0,12):ids(x.img).map(blob);
+
+function all(){
+  const m=new Map();
+  BASE.forEach(x=>m.set(x.id,x));
+  Object.entries(remote).forEach(([id,x])=>m.set(id,Object.assign({},m.get(id)||{},x,{id,auto:!m.has(id)||m.get(id).auto})));
+  // Tus cambios ganan sobre la búsqueda automática: primero los de este navegador, luego los guardados en la nube
+  local.forEach(x=>m.set(x.id,Object.assign({},m.get(x.id)||{},x,{gone:m.get(x.id)?m.get(x.id).gone:false})));
+  Object.entries(edits).forEach(([id,x])=>m.set(id,Object.assign({},m.get(id)||{},x,{id,gone:m.get(id)?m.get(id).gone:false})));
+  return [...m.values()].filter(x=>!hidden.includes(x.id));
+}
+// Guarda un cambio tuyo en la nube (si está disponible) y en este navegador
+function keep(x){
+  const i=local.findIndex(z=>z.id===x.id);if(i>=0)local[i]=x;else local.unshift(x);
+  if(DB){const o={};F.concat(["img"]).forEach(k=>o[k]=String(x[k]??""));o.saved=TODAY;DB.doc("edits/"+x.id).set(o).catch(()=>toast("No pude guardar en la nube; quedó en este navegador.",false))}
+}
+function keepHidden(){store("apt-hidden",hidden);if(DB)DB.doc("prefs/main").set({hidden:hidden.join(" ")}).catch(()=>{})}
+function checks(x){
+  const st=(v,ok)=>v==null?"unk":ok?"ok":"no";
+  const h=num(x.h),a=num(x.a),y=num(x.y),p=num(x.p);
+  const yn=x.cs==="1"?"ok":x.cs==="0"?"no":"unk",bn=x.bs==="1"?"ok":x.bs==="0"?"no":"unk";
+  const e=num(x.estr),q=v=>v==="1"?"ok":v==="0"?"no":"unk";
+  return {hard:[
+   ["Zona",x.b?(crit.barrios.includes(x.b)?"ok":"no"):"unk","barrio"],
+   [crit.rooms+" hab.",st(h,h===crit.rooms),"habitaciones"],
+   ["≥"+crit.area+" m²",st(a,a>=crit.area),"área"],
+   ["Desde "+crit.yearMin,y==null?"no":y>=crit.yearMin?"ok":"no",y==null?"año de construcción no confirmado (es obligatorio)":"año de construcción"],
+   [fmt(crit.priceMin)+"–"+fmt(crit.price)+" M",st(p,p>=crit.priceMin&&p<=crit.price),"precio"],
+   ["Estrato ≥"+crit.estr,st(e,e>=crit.estr),"estrato"],
+   ["Piso madera/laminado",x.piso==="madera"||x.piso==="laminado"?"ok":x.piso==="baldosa"||x.piso==="alfombra"?"no":"unk",x.piso==="mixto"?"en qué espacios va el piso que no es madera (solo se acepta en cocina y baños)":x.piso==="baldosa"||x.piso==="alfombra"?"piso que no es madera ni laminado fuera de cocina y baños":"que todo, salvo cocina y baños, sea madera o laminado"],
+   ["Interior cuidado",q(x.est),"que el interior se vea bonito y cuidado"],
+   ["Torre/conjunto cuidado",q(x.ext),"que la torre o el conjunto se vea bonito y cuidado"]
+  ],pref:[["Cuarto serv.",yn],["Baño serv.",bn]]};
+}
+const group=c=>c.hard.some(k=>k[1]==="no")?"out":c.hard.some(k=>k[1]==="unk")?"tbc":"ok";
+const svc=c=>c.pref.filter(k=>k[1]==="ok").length;
+const isNew=x=>x.f&&(Date.parse(TODAY)-Date.parse(x.f))/864e5<=7;
+function site(u){try{const h=new URL(u).hostname.replace(/^www\./,"");const P={metrocuadrado:"Metrocuadrado",fincaraiz:"Fincaraíz",ciencuadras:"Ciencuadras",engelvoelkers:"Engel & Völkers",properati:"Properati",mercadolibre:"Mercado Libre"};const k=Object.keys(P).find(k=>h.includes(k));return k?P[k]:h}catch(e){return "el portal"}}
+
+function card(x,c,g){
+  const a=num(x.a),p=num(x.p),ppm=a&&p?p/a:null,y=num(x.y);
+  const ttl=isUrl(x.u)?'<a class="stretch" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.t||"Sin título")+'</a>':esc(x.t||"Sin título");
+  let link=isUrl(x.u)?'<a class="go" href="'+esc(x.u)+'" target="_blank" rel="noopener">Ver en '+esc(site(x.u))+' ↗</a>':'<a class="go alt" href="https://www.google.com/search?q='+encodeURIComponent([x.t,x.b,x.ag,"Bogotá venta apartamento"].filter(Boolean).join(" "))+'" target="_blank" rel="noopener">Buscar este anuncio ↗</a>';
+  if(isUrl(x.ua))link+='<a class="go alt" href="'+esc(x.ua)+'" target="_blank" rel="noopener" title="Página de la inmobiliaria">Inmobiliaria: '+esc(x.ag||site(x.ua))+' ↗</a>';
+  else if(x.ag)link+='<a class="go alt" href="https://www.google.com/search?q='+encodeURIComponent(x.ag+" inmobiliaria Bogotá")+'" target="_blank" rel="noopener" title="Buscar la inmobiliaria">Inmobiliaria: '+esc(x.ag)+' ↗</a>';
+  const bad=c.hard.filter(k=>k[1]===(g==="out"?"no":"unk")).map(k=>k[2]);
+  const why=g==="ok"?"":'<p class="why">'+(g==="out"?"No cumple: ":"Falta confirmar: ")+esc(bad.join(", "))+'.</p>';
+  const im=pics(x);
+  const pic=im.length?'<button class="pic" type="button" data-g="'+esc(x.id)+'" aria-label="Ver '+im.length+' fotos de '+esc(x.t||"este apartamento")+'"><img src="'+esc(im[0])+'" alt="" loading="lazy" referrerpolicy="no-referrer">'+(im[1]?'<img src="'+esc(im[1])+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+(im[2]?'<img src="'+esc(im[2])+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'')+'<span>'+im.length+' fotos · Ver</span></button>'
+    :'<div class="pic none"><span>Sin fotos todavía</span>'+(AS?'<button class="ghost" type="button" data-up="'+esc(x.id)+'">Agregar fotos</button>':'')+'</div>';
+  return '<article class="card'+(g==="ok"?" pass":"")+(isUrl(x.u)?" linked":"")+'">'+pic+'<div class="body"><div class="ch"><h3>'+ttl+(isNew(x)?'<span class="new">Nuevo</span>':'')+(x.gone?'<span class="new gone">Ya no está en el portal</span>':'')+'</h3><span class="price">$'+esc(fmt(p))+' M</span></div>'+
+  '<div class="meta"><span>'+esc(x.b||"Barrio sin definir")+'</span><span>'+esc(fmt(a))+' m²</span><span>'+esc(fmt(num(x.h)))+' hab.</span><span>'+(y?"Año "+esc(y):"Año desconocido")+'</span>'+(ppm?'<span>$'+esc(ppm.toFixed(1).replace(".",","))+' M/m²</span>':'')+(x.f?'<span>Encontrado '+esc(x.f)+'</span>':'')+'</div>'+
+  '<p class="small" style="margin:-4px 0 10px">Piso: '+esc(x.piso?PISO[x.piso]||x.piso:"el anuncio no lo dice")+(x.pt?" ("+esc(x.pt)+")":"")+'. Estrato: '+esc(num(x.estr)??"sin dato")+'. Interior: '+(x.est==="1"?"cuidado según el anuncio":x.est==="0"?"para remodelar":"sin dato")+'. Edificio: '+(x.ext==="1"?"cuidado según el anuncio":x.ext==="0"?"descuidado":"sin dato")+'.</p>'+
+  '<div class="pips">'+c.hard.map(k=>'<span class="pip '+k[1]+'">'+esc(k[0])+'</span>').join("")+'<span class="gap"></span>'+c.pref.map(k=>'<span class="pip pref '+k[1]+'" title="Preferido, no obligatorio">'+esc(k[0])+'</span>').join("")+'</div>'+
+  why+(x.n?'<p class="note">'+esc(x.n)+'</p>':'')+
+  '<div class="acts">'+link+'<span class="sp"></span><button class="ghost" data-e="'+esc(x.id)+'">Editar</button>'+(AS&&im.length?'<button class="ghost" data-up="'+esc(x.id)+'">Agregar fotos</button>':'')+'<button class="ghost" data-d="'+esc(x.id)+'">Borrar</button></div></div></article>';
+}
+
+function render(){
+  const rows=all().map(x=>{const c=checks(x);return {x,c,g:group(c)}}).filter(r=>!(r.x.gone&&r.g==="out")),items=rows.map(r=>r.x);
+  const s=$("sort").value,inf=1e12,P=r=>num(r.x.p)??inf;
+  rows.sort((A,B)=>s==="price"?P(A)-P(B):s==="ppm"?(P(A)/(num(A.x.a)||1))-(P(B)/(num(B.x.a)||1)):s==="area"?(num(B.x.a)??0)-(num(A.x.a)??0):s==="year"?(num(B.x.y)??0)-(num(A.x.y)??0):s==="new"?String(B.x.f||"").localeCompare(String(A.x.f||""))||P(A)-P(B):(svc(B.c)-svc(A.c))||P(A)-P(B));
+  const by=g=>rows.filter(r=>r.g===g);
+  const fill=(id,n,list,empty)=>{$(n).textContent=list.length===1?"1 anuncio":list.length+" anuncios";$(id).innerHTML=list.length?list.map(r=>card(r.x,r.c,r.g)).join(""):'<div class="empty">'+empty+'</div>'};
+  fill("lOk","nOk",by("ok"),"Todavía ningún anuncio cumple todos los requisitos obligatorios. La búsqueda automática revisa los portales cada día.");
+  fill("lTbc","nTbc",by("tbc"),"Nada por confirmar.");
+  const fails=r=>r.c.hard.filter(k=>k[1]==="no").length;
+  fill("lOut","nOut",showOut?by("out").slice().sort((A,B)=>fails(A)-fails(B)):[],"Nada descartado.");
+  $("trOut").hidden=!showOut;$("showOut").checked=showOut;
+  $("count").textContent=(by("ok").length+by("tbc").length)+" apartamentos dentro del filtro";
+  $("nHid").textContent=showOut?"":"No se muestran "+by("out").length+" anuncios revisados que no cumplen algún requisito obligatorio (por ejemplo, precio fuera de 1.300–1.550 M).";
+  $("chips").innerHTML=["Exactamente "+crit.rooms+" habitaciones","Mínimo "+crit.area+" m²","Construido desde "+crit.yearMin+" (confirmado)","$"+fmt(crit.priceMin)+" a $"+fmt(crit.price)+" millones","Estrato "+crit.estr+" o más","Todo en madera o laminado, salvo cocina y baños","Interior y exterior cuidados",crit.barrios.length+" zonas"].map(t=>"<li>"+esc(t)+"</li>").join("")+'<li class="soft">Preferido: cuarto y baño de servicio</li>';
+  const steps=["Revisados","Zona","Habitaciones","Área","Año","Precio","Estrato","Piso","Interior","Exterior"];let alive=rows.map(r=>r.c);const cnt=[alive.length];
+  for(let i=0;i<9;i++){alive=alive.filter(c=>c.hard[i][1]!=="no");cnt.push(alive.length)}
+  const max=Math.max(1,cnt[0]);
+  $("funnel").innerHTML=steps.map((t,i)=>'<div class="fr"><span>'+t+'</span><div class="fb"><i style="width:'+(cnt[i]/max*100)+'%"></i></div><b>'+cnt[i]+'</b></div>').join("");
+  const ok=by("ok"),full=ok.filter(r=>svc(r.c)===2).length;
+  $("fcap").textContent=ok.length+" candidatos confirmados ("+ok.filter(r=>r.c.pref[0][1]==="ok"&&r.c.pref[1][1]==="ok").length+" con cuarto y baño de servicio) y "+by("tbc").length+" por confirmar.";
+  store("apt-local",local);store("apt-crit3",crit);store("apt-hidden",hidden);}
+const stamp=t=>{const p=n=>String(n).padStart(2,"0");return t.getFullYear()+"-"+p(t.getMonth()+1)+"-"+p(t.getDate())+" "+p(t.getHours())+":"+p(t.getMinutes())};
+function renderRefresh(){
+  const box=$("ract"),b=$("rbtn"),t=$("rtext");
+  box.hidden=!(DB&&dbState==="on");if(box.hidden)return;
+  const r=refresh,age=r&&r.req?Date.now()-Date.parse(r.req):Infinity,stale=!(age<3*3600e3);
+  if(r&&r.state==="pending"&&!stale){b.disabled=true;t.textContent="Búsqueda pedida a las "+r.at.slice(11)+". Empieza en 15 a 30 minutos si la app de Claude está abierta en tu computador. Los apartamentos que cumplan aparecerán aquí solos y los que ya están se quedan."}
+  else if(r&&r.state==="running"&&!stale){b.disabled=true;t.textContent="Buscando en portales, inmobiliarias y redes sociales desde las "+r.at.slice(11)+"… Tarda unos 20 minutos."}
+  else{b.disabled=false;t.textContent=r&&r.state==="done"?"Búsqueda a pedido terminada "+r.done+". "+r.msg:r&&stale&&r.state!=="done"?"La búsqueda pedida no empezó; revisa que la app de Claude esté abierta en tu computador y vuelve a pedirla.":"Busca en este momento, sin esperar a las 7 a. m."}
+}
+function askRefresh(){
+  if(!DB)return;const now=new Date(),o={state:"pending",at:stamp(now),req:now.toISOString(),done:"",msg:""};
+  $("rbtn").disabled=true;
+  DB.doc("meta/refresh").set(o).then(()=>{refresh=o;renderAuto()}).catch(()=>{$("rbtn").disabled=false;$("rtext").textContent="Solo el dueño de la app puede pedir una búsqueda."});
+}
+function renderAuto(){
+  renderRefresh();
+  const d=$("adot"),t=$("atext");
+  if(dbState==="pub"){d.className="dot";t.textContent="Última búsqueda: "+(meta.last||"sin fecha")+". "+(meta.msg?meta.msg+" ":"")+"Esta página se actualiza sola cada vez que corre la búsqueda (todos los días hacia las 7 a. m.). Solo muestra los apartamentos que cumplen todos los requisitos o a los que les falta confirmar un dato.";return}
+  if(dbState==="off"){d.className="dot off";t.textContent="La búsqueda automática corre todos los días hacia las 7 a. m. Los anuncios que encuentre aparecen aquí al abrir la app desde claude.ai con tu cuenta.";return}
+  if(dbState==="wait"){d.className="dot off";t.textContent="Conectando con la lista de candidatos…";return}
+  if(dbState==="slow"){d.className="dot off";t.textContent="No pude leer aún los anuncios de la búsqueda automática; puede que la lista no esté al día.";return}
+  d.className="dot";
+  const nAuto=Object.values(remote).filter(x=>!x.gone&&isNew(x)).length;
+  t.textContent=meta&&meta.last?"Última búsqueda: "+meta.last+". "+(meta.msg?meta.msg+" ":"")+(nAuto?nAuto+" anuncios nuevos esta semana.":"Sin anuncios nuevos esta semana.")+" Corre todos los días hacia las 7 a. m.":"Activa. La primera búsqueda corre mañana hacia las 7 a. m.; los candidatos nuevos aparecerán marcados «Nuevo».";
+}
+
+const F=["t","b","p","a","h","y","estr","cs","bs","piso","pt","est","ext","u","ag","ua","n"];
+function fill(x){F.forEach(k=>{if(x[k]!=null&&x[k]!==""&&$(k))$(k).value=x[k]})}
+function clearForm(){$("form").reset();editing=null;$("ftitle").textContent="Agregar anuncio";$("save").textContent="Guardar anuncio";$("cancel").hidden=true}
+function parse(txt){
+  const t=txt.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""),o={};
+  let m=t.match(/(\d{2,4}(?:[.,]\d+)?)\s*(?:m2|m²|mts2?|metros|m\b)/);if(m)o.a=parseFloat(m[1].replace(",","."));
+  m=t.match(/(\d)\s*(?:habitaciones|habitacion|hab\b|alcobas|alcoba|cuartos|dormitorios)/);if(m)o.h=+m[1];
+  m=t.match(/\$?\s*(\d{1,2}[.,]?\d{3})\s*(?:millones|mill|m\b)/);
+  if(m)o.p=+m[1].replace(/[.,]/g,"");else{m=t.match(/\$\s*([\d.,]{9,})/);if(m){const v=+m[1].replace(/[.,]/g,"");if(v>1e8)o.p=Math.round(v/1e6)}}
+  m=t.match(/(?:construid[oa]|construccion|ano|entregado)[^\d]{0,20}((?:19|20)\d{2})/);if(m)o.y=+m[1];
+  else{m=t.match(/(\d{1,2})\s*anos?\s*(?:de\s*)?(?:construid|antig)/)||t.match(/antiguedad[^\d]{0,12}(\d{1,2})\s*anos/);if(m)o.y=YEAR-+m[1]}
+  if(/(cuarto|alcoba|habitacion) (de )?servicio|(cuarto|alcoba) y bano de servicio/.test(t))o.cs="1";
+  if(/bano (de )?servicio/.test(t))o.bs="1";
+  const wood=/(piso|pisos)[^.]{0,30}(madera|laminad|parquet|roble)|madera laminada|piso laminado/.test(t),tile=/porcelanato|baldosa|ceramica|marmol/.test(t),carpet=/alfombra|tapete|moqueta/.test(t);
+  if(carpet&&!wood)o.piso="alfombra";else if(wood&&(tile||carpet))o.piso="mixto";else if(wood)o.piso=/laminad/.test(t)?"laminado":"madera";else if(tile&&/(piso|pisos)[^.]{0,30}(porcelanato|baldosa|ceramica|marmol)/.test(t))o.piso="baldosa";
+  if(/para remodelar|requiere remodelacion|necesita (arreglos|remodelacion)/.test(t))o.est="0";else if(/remodelad|excelente estado|impecable|como nuevo|para estrenar|excelentes acabados|muy bien cuidado/.test(t))o.est="1";
+  const bn=BARRIOS.find(b=>t.includes(b.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")));
+  if(bn)o.b=bn;else if(/santa barbara/.test(t))o.b="Santa Bárbara Central";
+  m=txt.match(/https?:\/\/[^\s"'<>]+/);if(m)o.u=m[0];
+  m=txt.match(/(?:inmobiliaria|agencia|publicado por|anunciante)\s*:?\s*([^\n,.|]{3,60})/i);if(m)o.ag=m[1].trim();
+  return o;
+}
+function toast(msg,undo){$("tmsg").textContent=msg;$("undo").hidden=!undo;$("toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("toast").style.display="none",4500)}
+
+function renderCrit(){
+  $("cArea").value=crit.area;$("cYear").value=crit.yearMin;$("cPrice").value=crit.price;$("cRooms").value=crit.rooms;$("cPriceMin").value=crit.priceMin;$("cEstr").value=crit.estr;
+  $("cBarrios").innerHTML=BARRIOS.map((b,i)=>'<label class="tg"><input type="checkbox" data-bi="'+i+'"'+(crit.barrios.includes(b)?" checked":"")+'> '+esc(b)+'</label>').join("");
+  $("b").innerHTML='<option value="">Elegir…</option>'+BARRIOS.map(b=>'<option>'+esc(b)+'</option>').join("")+'<option>Otro barrio</option>';
+}
+function renderLinks(){
+  const slug=b=>b==="Parque del Country"?"country-club":b.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g,"-");
+  $("links").innerHTML=BARRIOS.map(b=>{const s=slug(b);return '<div class="lk"><h3>'+esc(b)+'</h3><a href="https://www.fincaraiz.com.co/venta/apartamentos/'+s+'/zona-norte/bogota/3-habitaciones" target="_blank" rel="noopener">Fincaraíz</a><a href="https://www.metrocuadrado.com/apartamentos/venta/bogota/'+s+'/" target="_blank" rel="noopener">Metrocuadrado</a><a href="https://www.google.com/search?q='+encodeURIComponent("site:ciencuadras.com apartamento venta "+b+" Bogotá")+'" target="_blank" rel="noopener">Ciencuadras</a></div>'}).join("");
+}
+
+$("parse").addEventListener("click",()=>{const o=parse($("paste").value);fill(o);const n=Object.keys(o).length;toast(n?"Llené "+n+" campos. Revisa y guarda.":"No encontré datos en el texto.",false)});
+$("form").addEventListener("submit",e=>{e.preventDefault();const x={};F.forEach(k=>x[k]=$(k).value.trim());
+  x.id=editing||"i"+Date.now();const old=all().find(z=>z.id===x.id);x.img=old?old.img||"":"";keep(x);
+  clearForm();$("paste").value="";render();toast("Anuncio guardado.",false)});
+$("cancel").addEventListener("click",clearForm);
+document.querySelector("main").addEventListener("click",e=>{const d=e.target.dataset||{};
+  if(d.e){const x=all().find(z=>z.id===d.e);clearForm();editing=x.id;fill(x);$("ftitle").textContent="Editar anuncio";$("save").textContent="Guardar cambios";$("cancel").hidden=false;$("panel").scrollIntoView({behavior:"smooth",block:"start"})}
+  if(d.d){lastDel=d.d;hidden.push(d.d);keepHidden();render();toast("Anuncio borrado.",true)}
+  if(d.g)openGal(d.g);
+  if(d.up){upFor=d.up;$("upf").value="";$("upf").click()}});
+$("undo").addEventListener("click",()=>{if(lastDel){hidden=hidden.filter(h=>h!==lastDel);lastDel=null;keepHidden();render()}$("toast").style.display="none"});
+$("unhide").addEventListener("click",()=>{hidden=[];keepHidden();render();toast("Volví a mostrar los anuncios borrados.",false)});
+$("showOut").addEventListener("change",e=>{showOut=e.target.checked;render()});
+// Galería de fotos
+let galId=null,upFor=null;
+function openGal(id){const x=all().find(z=>z.id===id);if(!x)return;const im=pics(x);if(!im.length)return;galId=id;
+  $("gt").textContent=(x.t||"Apartamento")+" · $"+fmt(num(x.p))+" M";
+  $("gs").innerHTML=im.map((v,i)=>'<figure><img src="'+esc(v)+'" alt="Foto '+(i+1)+' de '+im.length+'" loading="lazy" referrerpolicy="no-referrer"><figcaption>'+(i+1)+' / '+im.length+'</figcaption></figure>').join("");
+  $("gl").href=isUrl(x.u)?x.u:"#";$("gl").hidden=!isUrl(x.u);$("gu").hidden=!AS;
+  $("gal").showModal();$("gs").scrollLeft=0;$("gs").focus()}
+const step=k=>{const s=$("gs");s.scrollBy({left:k*s.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
+$("gp").addEventListener("click",()=>step(-1));$("gn").addEventListener("click",()=>step(1));
+$("gc").addEventListener("click",()=>$("gal").close());
+$("gal").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}if(e.key==="ArrowRight"){e.preventDefault();step(1)}});
+$("gal").addEventListener("click",e=>{if(e.target===$("gal"))$("gal").close()});
+$("gu").addEventListener("click",()=>{upFor=galId;$("upf").value="";$("upf").click()});
+$("upf").addEventListener("change",async e=>{const fs=[...e.target.files].filter(f=>/^image\//.test(f.type));if(!fs.length||!AS||!upFor)return;
+  toast("Subiendo "+fs.length+" foto"+(fs.length>1?"s":"")+"…",false);const got=[];
+  for(const f of fs){try{const r=await AS.upload(f);if(r&&r.id)got.push(r.id)}catch(err){}}
+  const x=all().find(z=>z.id===upFor);if(!x||!got.length){toast("No pude subir las fotos.",false);return}
+  const y={};F.forEach(k=>y[k]=x[k]??"");y.id=x.id;y.img=ids(x.img).concat(got).join(" ");keep(y);render();
+  if($("gal").open&&galId===x.id)openGal(x.id);toast("Agregué "+got.length+" foto"+(got.length>1?"s":"")+".",false)});
+$("sort").addEventListener("change",render);
+["cArea","cYear","cPrice","cRooms","cPriceMin","cEstr"].forEach(id=>$(id).addEventListener("change",()=>{crit.area=num($("cArea").value)??DEF.area;crit.yearMin=num($("cYear").value)??DEF.yearMin;crit.price=num($("cPrice").value)??DEF.price;crit.rooms=num($("cRooms").value)??DEF.rooms;crit.priceMin=num($("cPriceMin").value)??DEF.priceMin;crit.estr=num($("cEstr").value)??DEF.estr;render()}));
+$("cBarrios").addEventListener("change",()=>{crit.barrios=BARRIOS.filter((b,i)=>document.querySelector('[data-bi="'+i+'"]').checked);render()});
+$("resetCrit").addEventListener("click",()=>{crit=Object.assign({},DEF,{barrios:BARRIOS.slice()});renderCrit();render()});
+
+renderCrit();renderLinks();render();renderAuto();
+
+(async()=>{
+  const use=window.claude&&window.claude.use;
+  if(use)window.claude.use("assets").then(a=>{if(a){AS=a;render()}}).catch(()=>{});
+  if(use)window.claude.use("desktop").then(async dk=>{
+    const ins=dk&&dk.install;if(!ins||dk.fs)return;
+    let st;try{st=await ins.state()}catch(e){return}
+    const b=$("instBtn"),w=$("instWrap");
+    if(st==="available"){b.textContent="Instalar como app en este computador";w.hidden=false;b.onclick=async()=>{b.disabled=true;try{await ins.request()}catch(e){}b.disabled=false;try{if(await ins.state()==="installed"){b.textContent="Abrir la app instalada";b.onclick=()=>ins.open&&ins.open()}}catch(e){}}}
+    else if(st==="installed"&&ins.open){b.textContent="Abrir la app instalada";w.hidden=false;b.onclick=()=>ins.open()}
+  }).catch(()=>{});
+  const db=use?await window.claude.use("db"):null;
+  if(!db){
+    // Página pública (GitHub Pages): lee la copia data.json que deja la búsqueda diaria; solo para mirar
+    if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{
+      const r=await fetch("data.json?v="+Date.now(),{cache:"no-store"});
+      if(r.ok){const j=await r.json(),S=v=>v==null?"":String(v);
+        const cl=(v,extra)=>{const o={};F.concat(["f","imgu"],extra||[]).forEach(k=>{if(v&&v[k]!=null)o[k]=S(v[k])});if(v&&v.gone)o.gone=true;return o};
+        PUB=true;document.body.classList.add("pub");local=[];
+        remote={};Object.entries(j.listings||{}).forEach(([id,v])=>remote[id]=cl(v));
+        edits={};Object.entries(j.edits||{}).forEach(([id,v])=>edits[id]=cl(v));
+        hidden=S(j.hidden).split(/\s+/).filter(Boolean);showOut=false;crit=Object.assign({},DEF,{barrios:BARRIOS.slice()});
+        meta={last:S(j.meta&&j.meta.last),msg:S(j.meta&&j.meta.msg)};dbState="pub";
+        $("atitle").textContent="Lista actualizada";render();renderAuto();return}
+    }catch(e){}}
+    dbState="off";renderAuto();return}
+  const timer=setTimeout(()=>{if(dbState==="wait"){dbState="slow";renderAuto()}},10000);
+  const clean=v=>{const o={};F.concat(["f","gone","img"]).forEach(k=>{if(v&&v[k]!=null)o[k]=k==="gone"?!!v[k]:String(v[k])});return o};
+  db.collection("listings").onSnapshot(s=>{remote={};s.docs.forEach(d=>{if(d.exists)remote[d.id]=clean(d.data())});if(!s.metadata.fromCache){clearTimeout(timer);dbState="on"}render();renderAuto()},()=>{clearTimeout(timer);dbState="slow";renderAuto()});
+  DB=db;$("rbtn").addEventListener("click",askRefresh);
+  const cleanE=v=>{const o={};F.concat(["img"]).forEach(k=>{if(v&&v[k]!=null)o[k]=String(v[k])});return o};
+  let firstE=true;
+  db.collection("edits").onSnapshot(s=>{edits={};s.docs.forEach(d=>{if(d.exists)edits[d.id]=cleanE(d.data())});
+    if(firstE&&!s.metadata.fromCache){firstE=false;local.filter(x=>!edits[x.id]).forEach(x=>keep(x))}render()},()=>{});
+  let firstP=true;
+  db.doc("prefs/main").onSnapshot(d=>{const h=d.exists?String(d.data().hidden||"").split(/\s+/).filter(Boolean):[];
+    if(firstP){firstP=false;const u=[...new Set(h.concat(hidden))];hidden=u;if(u.length!==h.length)keepHidden()}else hidden=h;render()},()=>{});
+  db.doc("meta/status").onSnapshot(d=>{meta=d.exists?{last:String(d.data().last||""),msg:String(d.data().msg||"")}:null;renderAuto()},()=>{});
+  db.doc("meta/refresh").onSnapshot(d=>{const v=d.exists?d.data():null;refresh=v?{state:String(v.state||""),at:String(v.at||""),req:String(v.req||""),done:String(v.done||""),msg:String(v.msg||"")}:null;renderAuto()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
