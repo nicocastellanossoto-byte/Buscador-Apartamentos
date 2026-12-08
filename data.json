@@ -63,6 +63,27 @@
                                           "y":  2011,
                                           "imgu":  "https://cdn2.infocasas.com.uy/repo/img/6ad16d56751a3_infocdn__tthcdtqdbokw2bzrxjio0q9fv1kle1chzjoiihrijpg.jpg https://cdn2.infocasas.com.uy/repo/img/6ad16d4cb19cb_infocdn__j7g9dr7cb7juafslp1fv6tmdb37jupqap8kufvuejpg.jpg https://cdn2.infocasas.com.uy/repo/img/6ad16d5a94eaf_infocdn__m0shdqzeeftxv9aaywbq6g0bedqx2p9ajlmzal4zjpg.jpg https://cdn2.infocasas.com.uy/repo/img/6ad16d672f13a_infocdn__pta5ozsitwv0lvoespaglwmsvhwznfj9y6rzcrrtjpg.jpg https://cdn2.infocasas.com.uy/repo/img/6ad16d520ed28_infocdn__zqdtbasjsmb18usjfbmvjsp541l3yzorp1yczvwwjpg.jpg https://cdn2.infocasas.com.uy/repo/img/6ad16d715148d_infocdn__ozvlsspsnzs4covzv2dk81kwiu1ae7vgtrgqxcwajpg.jpg https://cdn2.infocasas.com.uy/repo/img/6ad16d755d14b_infocdn__k0osxwn0wmbsjontcjfotphphrnh6tqturb7kr5kjpg.jpg https://cdn2.infocasas.com.uy/repo/img/6a67ee9bbfae9_infocdn__w11h0ltdlwn8t26p6yp7ttoibqhgcolmxyabkrl6jpg.jpg https://cdn2.infocasas.com.uy/repo/img/6ad16d6c9edf2_infocdn__izuwzvxluntxqugj7nj0yizxrfmerwjzpry9njwejpg.jpg"
                                       },
+                     "fr-194099611":  {
+                                          "a":  189.7,
+                                          "ag":  "Qrador SAS",
+                                          "b":  "Chicó Navarra",
+                                          "bs":  "1",
+                                          "cs":  "1",
+                                          "est":  "",
+                                          "estr":  "6",
+                                          "ext":  "",
+                                          "f":  "2026-12-08",
+                                          "h":  3,
+                                          "n":  "Calle 109 con 18, piso 5 exterior con vista a un parque, 3 alcobas con baño y 3 parqueaderos; la ficha dice $1.550 M pero el texto dice $1.700 M negociables, y Engel \u0026 Völkers publica el mismo apartamento por $1.550 M (fincaraiz 194117766, de donde son las fotos).",
+                                          "p":  1550,
+                                          "piso":  "",
+                                          "pt":  "según las fotos: laminado en hall, sala, comedor, sala de TV, pasillo y alcobas, con algunas juntas abiertas; baldosa en cocina y en el balcón cubierto; falta ver el cuarto de servicio",
+                                          "t":  "Chicó Navarra, 189 m², construido en 2006",
+                                          "u":  "https://www.fincaraiz.com.co/apartamento-en-venta-en-chico-navarra-bogota/194099611",
+                                          "ua":  "https://www.fincaraiz.com.co/inmobiliarias/qrador-sas/176928661",
+                                          "y":  2006,
+                                          "imgu":  "https://cdn2.infocasas.com.uy/repo/img/6ad53becbdfb9_infocdn__originalpng.png https://cdn2.infocasas.com.uy/repo/img/6ad53bed7f3e0_infocdn__originalpng.png https://cdn2.infocasas.com.uy/repo/img/6ad53bee21eb2_infocdn__originalpng.png https://cdn2.infocasas.com.uy/repo/img/6ad53beececdf_infocdn__originalpng.png https://cdn2.infocasas.com.uy/repo/img/6ad53bef851a2_infocdn__originalpng.png https://cdn2.infocasas.com.uy/repo/img/6ad53bf02edd9_infocdn__originalpng.png https://cdn2.infocasas.com.uy/repo/img/6ad53bf0cd95a_infocdn__originalpng.png https://cdn2.infocasas.com.uy/repo/img/6ad53bf19283e_infocdn__originalpng.png https://cdn2.infocasas.com.uy/repo/img/6ad53bf24ef84_infocdn__originalpng.png https://cdn2.infocasas.com.uy/repo/img/6ad53bf2e4077_infocdn__originalpng.png"
+                                      },
                      "fr-194142292":  {
                                           "a":  156,
                                           "ag":  "Bogotá Real Estate",
@@ -200,7 +221,7 @@
                                           "ext":  "1",
                                           "f":  "2026-12-05",
                                           "h":  3,
-                                          "n":  "Balcón, estudio, cuarto y baño de servicio, 2 parqueaderos. Edificio con gimnasio, pista de trote, terraza BBQ y planta eléctrica. Algunas fotos están amobladas digitalmente. Parece el mismo apartamento que Alianza Inmobiliaria publica en fincaraiz 194337648 y que Kasa Moderna publica en fincaraiz 193588695 por $1.430 M (20 M menos).",
+                                          "n":  "Balcón, estudio, cuarto y baño de servicio, 2 parqueaderos. Edificio con gimnasio, pista de trote, terraza BBQ y planta eléctrica. Algunas fotos están amobladas digitalmente. Parece el mismo apartamento que Alianza Inmobiliaria publica en fincaraiz 194337648 y que Kasa Moderna publica en fincaraiz 193588695 por $1.430 M (20 M menos). Confirmar el área privada: la ficha de Kasa Moderna dice 154 m² construidos y 133 m² de apartamento.",
                                           "p":  1450,
                                           "piso":  "laminado",
                                           "pt":  "según las fotos: laminado en sala, comedor, estudio y alcobas; porcelanato en cocina, zona de ropas y baños",
@@ -279,7 +300,7 @@
               },
     "hidden":  "",
     "meta":  {
-                 "last":  "2026-12-07 12:17",
-                 "msg":  "Encontré 2 candidatos nuevos: Santa Bárbara Central (163 m², $1.420 M) y Santa Bárbara Occidental (143 m², $1.499 M). Los 11 anteriores siguen publicados."
+                 "last":  "2026-12-08 10:35",
+                 "msg":  "Encontré 1 candidato nuevo por confirmar: Chicó Navarra (189 m², $1.550 M). Los 13 anteriores siguen publicados."
              }
 }
